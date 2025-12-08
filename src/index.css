@@ -1,0 +1,386 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Modern Negra";
+  src: url("/fonts/Modern Negra Demo.ttf") format("truetype");
+}
+
+@theme {
+  --color-yellow: #e7d393;
+  --color-white-100: #efefef;
+  --font-sans: "Mona Sans", sans-serif;
+  --font-modern-negra: "Modern Negra", sans-serif;
+  --font-serif: "DM Serif Text", serif;
+}
+
+html,
+body {
+  width: 100%;
+  background-color: black;
+  color: white;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+@utility flex-center {
+  @apply flex justify-center items-center;
+}
+
+@utility col-center {
+  @apply flex flex-col justify-center items-center;
+}
+
+@utility abs-center {
+  @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+}
+
+@utility text-gradient {
+  background: linear-gradient(to bottom, #ffffff, #898989);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility radial-gradient {
+  background: radial-gradient(
+    circle at center,
+    #434343 0%,
+    #000 50%,
+    transparent 100%
+  );
+}
+
+@utility masked-img {
+  mask-image: url("/images/mask-img.png");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: var(--mask-size, 50%);
+}
+
+@layer components {
+  main {
+    @apply w-full overflow-x-hidden;
+  }
+
+  nav {
+    @apply fixed z-50 w-full;
+
+    div {
+      @apply flex md:flex-row flex-col md:justify-between items-center gap-5 py-5 lg:px-0 px-5 container mx-auto;
+    }
+
+    p {
+      @apply font-modern-negra text-3xl -mb-2;
+    }
+
+    a {
+      @apply cursor-pointer text-nowrap md:text-base text-sm;
+    }
+
+    ul {
+      @apply flex-center lg:gap-12 gap-7;
+    }
+
+    .music-toggle-btn {
+      @apply flex-center w-10 h-10 rounded-full border border-white/30 bg-black/20 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/50 active:scale-95;
+      @apply cursor-pointer;
+    }
+
+    .music-icon-active {
+      @apply text-white;
+    }
+
+    .music-icon-inactive {
+      @apply text-white/50;
+    }
+  }
+
+  .noisy {
+    @apply absolute inset-0 size-full bg-[url("/images/noise.png")];
+  }
+
+  #hero {
+    @apply relative z-10 min-h-screen w-full overflow-hidden flex items-center justify-center;
+
+    .video-container {
+      @apply absolute inset-0 w-full h-full z-0;
+      @apply after:absolute after:inset-0 after:bg-black/60 after:z-10;
+
+      video {
+        @apply w-full h-full object-cover;
+      }
+    }
+
+    .hero-content {
+      @apply relative z-20 container mx-auto px-5 md:px-8 lg:px-0 text-center;
+    }
+
+    h1 {
+      @apply text-6xl md:text-8xl lg:text-[10vw] leading-none font-modern-negra mb-6;
+    }
+
+    .hero-body {
+      @apply max-w-3xl mx-auto space-y-6;
+
+      .role {
+        @apply text-xl md:text-2xl text-yellow font-medium;
+      }
+
+      .description {
+        @apply text-base md:text-lg text-white/90 leading-relaxed;
+      }
+
+      .cta-link {
+        @apply inline-block mt-8 px-8 py-3 border border-white/30 rounded-full;
+        @apply text-white hover:bg-white hover:text-black transition-all duration-300;
+        @apply font-medium;
+      }
+    }
+  }
+
+  #experiences {
+    @apply relative w-full overflow-hidden py-20 md:py-32;
+
+    .list {
+      @apply container mx-auto relative z-10 px-5 md:px-8 lg:px-0;
+
+      .experiences-list {
+        @apply space-y-8 w-full;
+      }
+
+      h2 {
+        @apply text-xl font-medium mb-8;
+      }
+
+      ul {
+        @apply space-y-8;
+
+        li {
+          @apply flex flex-col gap-2 pb-8 border-b border-white/10 last:border-0;
+
+          h3 {
+            @apply font-modern-negra text-2xl md:text-3xl text-yellow mb-1;
+          }
+
+          .tech-stack {
+            @apply text-sm text-white/70 font-medium mb-1;
+          }
+
+          .period-type {
+            @apply text-sm text-white/60 mb-2;
+          }
+
+          .description {
+            @apply text-base text-white/80 leading-relaxed;
+          }
+        }
+      }
+    }
+  }
+
+  #about {
+    @apply py-20 md:py-32 container mx-auto px-5 md:px-8 lg:px-0;
+
+    .content {
+      @apply grid grid-cols-1 lg:grid-cols-12 gap-5;
+
+      h2 {
+        @apply text-5xl md:text-6xl font-modern-negra max-w-lg;
+      }
+
+      .sub-content {
+        @apply md:col-span-4 space-y-5 flex flex-col justify-between;
+
+        p {
+          @apply text-lg;
+        }
+
+        &.profile-content {
+          @apply md:col-span-8;
+        }
+
+        div {
+          @apply flex flex-col justify-between md:gap-2 gap-5;
+
+          span {
+            @apply text-yellow font-bold text-5xl;
+          }
+        }
+      }
+    }
+
+    .badge {
+      @apply inline-block rounded-full bg-white text-black px-4 py-2 text-sm font-medium mb-8;
+    }
+
+    .top-grid {
+      @apply grid grid-cols-1 xl:grid-cols-12 gap-5 mb-5 md:px-0 px-5;
+
+      > div {
+        @apply rounded-3xl overflow-hidden h-72 relative;
+      }
+
+      img {
+        @apply object-cover w-full h-full;
+      }
+    }
+
+    .bottom-grid {
+      @apply grid grid-cols-1 md:grid-cols-12 gap-5 md:px-0 px-5;
+
+      > div {
+        @apply rounded-3xl overflow-hidden h-72 relative;
+      }
+
+      img {
+        @apply object-cover w-full h-full;
+      }
+    }
+  }
+
+  #art {
+    @apply py-20 md:py-32 container mx-auto px-5 md:px-8 lg:px-0 relative;
+
+    h2 {
+      @apply text-5xl md:text-6xl font-modern-negra text-center mb-12;
+    }
+
+    .content {
+      @apply grid md:grid-cols-2 gap-12 items-center mb-16;
+    }
+
+    .skills-list {
+      @apply space-y-4;
+
+      li {
+        @apply flex items-center gap-3 text-lg;
+      }
+    }
+
+    .skills-image {
+      @apply w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden;
+
+      img {
+        @apply w-full h-full object-cover;
+      }
+    }
+
+    .masked-container {
+      @apply text-center space-y-6;
+
+      h2 {
+        @apply text-4xl md:text-5xl font-modern-negra mb-6;
+      }
+
+      h3 {
+        @apply text-2xl md:text-3xl font-serif mb-4;
+      }
+
+      p {
+        @apply text-lg text-white/80 max-w-2xl mx-auto;
+      }
+    }
+  }
+
+  #menu {
+    @apply relative w-full md:mt-40 mt-0 2xl:px-0 px-5 py-20 radial-gradient;
+
+    #m-left-leaf {
+      @apply object-contain absolute -bottom-20 left-0 md:w-fit w-1/3;
+    }
+
+    #m-right-leaf {
+      @apply object-contain absolute -top-40 right-0 md:w-fit w-1/4;
+    }
+
+    .cocktail-tabs {
+      @apply grid md:grid-cols-4 grid-cols-2 md:gap-20 gap-10 sm:mb-32 mb-20 relative z-10 md:max-w-6xl md:mx-auto;
+
+      button {
+        @apply md:text-3xl text-xl pb-2 cursor-pointer hover:text-yellow hover:border-yellow border-b-1 transition-colors font-modern-negra;
+      }
+    }
+
+    .content {
+      @apply flex flex-col justify-between items-center container mx-auto relative;
+
+      .arrows {
+        @apply flex items-center justify-between w-full absolute;
+
+        button {
+          @apply text-white hover:text-yellow cursor-pointer transition-colors max-w-36;
+
+          span {
+            @apply text-3xl font-modern-negra leading-none hidden md:block;
+          }
+        }
+      }
+    }
+
+    .cocktail {
+      @apply flex-center mt-10;
+
+      img {
+        @apply object-contain h-[60vh];
+      }
+    }
+
+    .recipe {
+      @apply flex max-md:flex-col gap-10 md:items-center justify-between w-full lg:absolute bottom-0;
+
+      .info {
+        @apply space-y-4 lg:translate-y-20;
+
+        #title {
+          @apply font-modern-negra  text-3xl text-yellow max-w-40;
+        }
+      }
+
+      .details {
+        @apply space-y-5 md:max-w-md text-left;
+
+        h2 {
+          @apply md:text-5xl text-3xl font-serif;
+        }
+
+        p {
+          @apply md:text-lg pe-5;
+        }
+      }
+    }
+  }
+
+  #contact {
+    @apply relative py-20 md:py-32 text-center w-full overflow-visible;
+
+    #f-left-leaf {
+      @apply absolute bottom-0 left-0 pointer-events-none lg:w-fit w-1/3;
+    }
+
+    #f-right-leaf {
+      @apply absolute top-0 right-0 pointer-events-none hidden lg:block;
+    }
+
+    .content {
+      @apply container mx-auto px-5 md:px-8 lg:px-0 flex flex-col items-center gap-12;
+
+      h2 {
+        @apply lg:text-6xl 2xl:text-8xl text-5xl font-modern-negra md:translate-y-0 translate-y-5;
+      }
+
+      h3 {
+        @apply uppercase xl:text-base 2xl:text-lg text-base mb-2;
+      }
+
+      p {
+        @apply lg:text-2xl 2xl:text-3xl text-sm;
+      }
+    }
+
+    .drink-img {
+      @apply absolute bottom-0 right-0 lg:w-96 w-1/3 pointer-events-none;
+    }
+  }
+}
