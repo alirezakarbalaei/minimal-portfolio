@@ -4,7 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const Navbar = () => {
-
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -33,8 +32,7 @@ const Navbar = () => {
     <nav>
       <div>
         <a href="#hero" className="flex items-center gap-2">
-    
-          <p>Alireza Karbalaei</p>
+          <img src="/images/logo.png" alt="logo" className="w-15 h-15" />
         </a>
 
         <ul>

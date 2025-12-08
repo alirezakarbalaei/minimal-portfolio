@@ -19,6 +19,8 @@ const Hero = () => {
 
     let heroSplit = null;
     let paragraphSplits = [];
+    let roleSplit = null;
+    let descriptionSplit = null;
     let parallaxTimeline = null;
     let videoTimeline = null;
 
@@ -37,6 +39,64 @@ const Hero = () => {
           duration: 1.8,
           ease: "expo.out",
           stagger: 0.06,
+        });
+      }
+    }
+
+    // Role animation - word by word with scale and rotation
+    const roleEl = heroSection.querySelector(".role");
+    if (roleEl) {
+      roleSplit = new SplitText(roleEl, {
+        type: "words",
+      });
+
+      if (roleSplit.words && roleSplit.words.length > 0) {
+        gsap.set(roleSplit.words, {
+          opacity: 0,
+          scale: 0.5,
+          rotationX: -90,
+        });
+
+        gsap.to(roleSplit.words, {
+          opacity: 1,
+          scale: 1,
+          rotationX: 0,
+          duration: 1.2,
+          ease: "back.out(1.7)",
+          stagger: {
+            amount: 0.8,
+            from: "start",
+          },
+          delay: 0.8,
+        });
+      }
+    }
+
+    // Description animation - word by word with wave effect
+    const descriptionEl = heroSection.querySelector(".description");
+    if (descriptionEl) {
+      descriptionSplit = new SplitText(descriptionEl, {
+        type: "words",
+      });
+
+      if (descriptionSplit.words && descriptionSplit.words.length > 0) {
+        gsap.set(descriptionSplit.words, {
+          opacity: 0,
+          y: 50,
+          rotationY: 90,
+        });
+
+        gsap.to(descriptionSplit.words, {
+          opacity: 1,
+          y: 0,
+          rotationY: 0,
+          duration: 1.5,
+          ease: "power3.out",
+          stagger: {
+            amount: 1.5,
+            from: "start",
+          },
+          delay: 1.5,
         });
       }
     }
@@ -157,6 +217,8 @@ const Hero = () => {
       
       // Revert SplitText
       if (heroSplit) heroSplit.revert();
+      if (roleSplit) roleSplit.revert();
+      if (descriptionSplit) descriptionSplit.revert();
       paragraphSplits.forEach(split => split.revert());
     };
   }, [isMobile]);
