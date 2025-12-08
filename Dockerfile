@@ -6,10 +6,12 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy package files first for better layer caching
-COPY package.json package-lock.json ./
+COPY package.json ./
+# Copy package-lock.json if it exists, otherwise skip
+COPY package-lock.json* ./
 
 # Install dependencies
-RUN npm ci --only=production=false
+RUN npm ci --only=production=false || npm install --only=production=false
 
 # Copy source code
 COPY . .
