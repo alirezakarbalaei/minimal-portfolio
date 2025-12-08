@@ -3,16 +3,14 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 /**
- * MusicPermissionModal Component
+ * WelcomeModal Component
  * 
- * Displays a modal asking user permission to play background music.
- * Uses localStorage to remember user preference.
+ * Displays a welcome message modal on first visit.
  * 
  * @param {boolean} isOpen - Controls modal visibility
- * @param {Function} onAllow - Callback when user allows music
- * @param {Function} onDeny - Callback when user denies music
+ * @param {Function} onClose - Callback when user closes modal
  */
-const MusicPermissionModal = ({ isOpen, onAllow, onDeny }) => {
+const WelcomeModal = ({ isOpen, onClose }) => {
   const modalRef = React.useRef(null);
   const overlayRef = React.useRef(null);
   const contentRef = React.useRef(null);
@@ -66,13 +64,13 @@ const MusicPermissionModal = ({ isOpen, onAllow, onDeny }) => {
       className="fixed inset-0 z-[9999] flex-center"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="music-permission-title"
+      aria-labelledby="welcome-title"
     >
       {/* Overlay */}
       <div
         ref={overlayRef}
-        className="absolute inset-0 bg-none"
-        onClick={onDeny}
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
         aria-hidden="true"
       />
 
@@ -82,30 +80,22 @@ const MusicPermissionModal = ({ isOpen, onAllow, onDeny }) => {
         className="relative z-10 bg-black/20 backdrop-blur-sm border border-white/20 rounded-lg p-8 max-w-md mx-4 shadow-2xl"
       >
         <h2
-          id="music-permission-title"
-          className="text-2xl font-bold mb-4 text-white"
+          id="welcome-title"
+          className="text-3xl font-modern-negra mb-4 text-white text-center"
         >
-          Background Music
+          Welcome
         </h2>
-        <p className="text-white/80 mb-6 leading-relaxed">
-          Would you like to enable background music that plays as you scroll
-          through the portfolio? You can change this preference later.
+        <p className="text-white/90 mb-8 leading-relaxed text-center text-lg">
+          Welcome to my portfolio. Explore my work, skills, and experiences as a Senior Frontend Developer.
         </p>
 
-        <div className="flex gap-4 justify-end">
+        <div className="flex justify-center">
           <button
-            onClick={onDeny}
-            className="px-6 py-2 border border-white/30 rounded hover:bg-white/10 transition-colors text-white"
-            aria-label="Decline background music"
+            onClick={onClose}
+            className="px-8 py-3 bg-white text-black rounded-full hover:bg-white/90 transition-colors font-medium text-lg"
+            aria-label="Continue to portfolio"
           >
-            No Thanks
-          </button>
-          <button
-            onClick={onAllow}
-            className="px-6 py-2 bg-white text-black rounded hover:bg-white/90 transition-colors font-medium"
-            aria-label="Allow background music"
-          >
-            Enable Music
+            Continue
           </button>
         </div>
       </div>
@@ -113,5 +103,5 @@ const MusicPermissionModal = ({ isOpen, onAllow, onDeny }) => {
   );
 };
 
-export default MusicPermissionModal;
+export default WelcomeModal;
 

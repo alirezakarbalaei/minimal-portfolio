@@ -1,16 +1,14 @@
-import { SplitText } from "gsap/all";
+import { SplitText, ScrollTrigger } from "gsap/all";
 import React, { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useMediaQuery } from "react-responsive";
-import { useMusicStore } from "../stores/musicStore";
-import MusicPermissionModal from "./MusicPermissionModal";
+import { useWelcomeStore } from "../stores/welcomeStore";
+import WelcomeModal from "./WelcomeModal";
 
 const Hero = () => {
   const videoRef = useRef();
-  const audioRef = useRef(null);
-  const { musicEnabled, showModal, handleAllowMusic, handleDenyMusic } =
-    useMusicStore();
+  const { showModal, handleCloseModal } = useWelcomeStore();
 
   const isMobile = useMediaQuery({ maxWidth: 767 });
 
@@ -76,33 +74,86 @@ const Hero = () => {
       });
     }
 
-    // Video opacity fade on scroll
+    // Video scrubbing with scroll - plays forward/backward based on scroll direction
     if (videoRef.current) {
-      const videoContainer = heroSection.querySelector(".video-container");
-      if (videoContainer) {
-        videoTimeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: heroSection,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-            invalidateOnRefresh: true,
-            id: "hero-video",
+      let resizeCleanup = null;
+
+      const handleVideoLoad = () => {
+        if (!videoRef.current || !videoRef.current.duration) return;
+
+        // Set video to start at beginning
+        videoRef.current.currentTime = 0;
+
+        // Function to calculate scroll end point
+        const getScrollEnd = () => {
+          const scrollHeight = document.documentElement.scrollHeight;
+          const viewportHeight = window.innerHeight;
+          return scrollHeight - viewportHeight;
+        };
+
+        // Create ScrollTrigger that scrubs video based on scroll position
+        const scrollTrigger = ScrollTrigger.create({
+          trigger: document.body,
+          start: "top top",
+          end: () => `+=${getScrollEnd()}`,
+          scrub: 1, // Smooth scrubbing with 1 second lag
+          onUpdate: (self) => {
+            if (videoRef.current && videoRef.current.duration) {
+              // Map scroll progress (0-1) to video time (0 to duration)
+              const progress = Math.max(0, Math.min(1, self.progress));
+              const targetTime = progress * videoRef.current.duration;
+              
+              // Only update if change is significant to avoid jitter
+              if (Math.abs(videoRef.current.currentTime - targetTime) > 0.1) {
+                videoRef.current.currentTime = targetTime;
+              }
+            }
           },
+          invalidateOnRefresh: true,
+          id: "video-scrub",
         });
 
-        videoTimeline.to(videoContainer, {
-          opacity: 0,
-          ease: "none",
+        // Store reference for cleanup
+        videoTimeline = { scrollTrigger };
+
+        // Refresh on window resize to recalculate scroll height
+        const handleResize = () => {
+          scrollTrigger.refresh();
+        };
+        window.addEventListener("resize", handleResize);
+        
+        resizeCleanup = () => {
+          window.removeEventListener("resize", handleResize);
+        };
+
+        // Initial refresh after a short delay to ensure layout is complete
+        setTimeout(() => {
+          scrollTrigger.refresh();
+        }, 500);
+      };
+
+      if (videoRef.current.readyState >= 2) {
+        handleVideoLoad();
+      } else {
+        videoRef.current.addEventListener("loadedmetadata", handleVideoLoad, {
+          once: true,
         });
+        videoRef.current.load();
       }
+
+      // Return cleanup that includes resize handler
+      return () => {
+        if (resizeCleanup) resizeCleanup();
+      };
     }
 
     // Cleanup function
     return () => {
       // Kill ScrollTriggers
       if (parallaxTimeline) parallaxTimeline.scrollTrigger?.kill();
-      if (videoTimeline) videoTimeline.scrollTrigger?.kill();
+      if (videoTimeline?.scrollTrigger) {
+        videoTimeline.scrollTrigger.kill();
+      }
       
       // Revert SplitText
       if (heroSplit) heroSplit.revert();
@@ -110,143 +161,31 @@ const Hero = () => {
     };
   }, [isMobile]);
 
-  // Audio scroll trigger setup - separate hook that runs when musicEnabled changes
-  useGSAP(() => {
-    if (!musicEnabled || !audioRef.current) {
-      // Pause and reset audio if disabled
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
-      return;
-    }
-
-    const audio = audioRef.current;
-    let heroScrollTrigger = null;
-    let videoScrollTrigger = null;
-
-    // Set initial volume
-    audio.volume = 0.3;
-
-    // Wait for audio to be ready
-    const setupAudioTriggers = () => {
-      if (!audioRef.current || !musicEnabled) return;
-
-      // Kill existing triggers if any
-      if (heroScrollTrigger) heroScrollTrigger.scrollTrigger?.kill();
-      if (videoScrollTrigger) videoScrollTrigger.scrollTrigger?.kill();
-
-      // Create scroll trigger for audio in hero section
-      heroScrollTrigger = gsap.to(audio, {
-        scrollTrigger: {
-          trigger: "#hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-          id: "audio-hero",
-          onUpdate: (self) => {
-            if (musicEnabled && audio.readyState >= 2) {
-              // Calculate volume based on scroll progress
-              const progress = self.progress;
-              audio.volume = Math.max(0, Math.min(0.5, progress * 0.5));
-
-              // Play/pause based on scroll position
-              if (progress > 0.1 && audio.paused) {
-                audio.play().catch((err) => {
-                  console.warn("Audio play failed:", err);
-                });
-              } else if (progress <= 0.05 && !audio.paused) {
-                audio.pause();
-              }
-            }
-          },
-        },
-      });
-
-      // Also sync with video scroll section (use hero as trigger since video is fixed)
-      videoScrollTrigger = gsap.to(audio, {
-        scrollTrigger: {
-          trigger: "#hero",
-          start: isMobile ? "top 50%" : "center 60%",
-          end: "max",
-          scrub: true,
-          id: "audio-video",
-          onUpdate: (self) => {
-            if (musicEnabled && audio.readyState >= 2) {
-              const progress = self.progress;
-              // Maintain volume during video section
-              audio.volume = 0.4;
-
-              if (progress > 0 && audio.paused) {
-                audio.play().catch((err) => {
-                  console.warn("Audio play failed:", err);
-                });
-              }
-            }
-          },
-        },
-      });
-    };
-
-    // Check if audio is already loaded
-    if (audio.readyState >= 2) {
-      setupAudioTriggers();
-    } else {
-      // Wait for audio to load
-      const onCanPlay = () => {
-        if (musicEnabled && audioRef.current) {
-          setupAudioTriggers();
-        }
-      };
-      audio.addEventListener("canplay", onCanPlay, { once: true });
-      audio.load();
-    }
-
-    // Cleanup function
-    return () => {
-      heroScrollTrigger?.scrollTrigger?.kill();
-      videoScrollTrigger?.scrollTrigger?.kill();
-      if (audio) {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-    };
-  }, [musicEnabled, isMobile]);
 
   return (
     <>
-      <MusicPermissionModal
+      <WelcomeModal
         isOpen={showModal}
-        onAllow={handleAllowMusic}
-        onDeny={handleDenyMusic}
+        onClose={handleCloseModal}
       />
-      <audio
-        ref={audioRef}
-        src="/sounds/intro-beat.mp3"
-        preload="none"
-        loop
-        crossOrigin="anonymous"
-        style={{ display: "none" }}
-      />
+      <div className="site-video-background">
+        <video
+          ref={videoRef}
+          src="/videos/output.mp4"
+          playsInline
+          preload="auto"
+          muted
+        />
+      </div>
       <section id="hero">
-        <div className="video-container">
-          <video
-            ref={videoRef}
-            src="/videos/output.mp4"
-            playsInline
-            preload="auto"
-            muted
-            loop
-          />
-        </div>
         <div className="hero-content">
           <h1 className="title">Alireza Karbalaei</h1>
           <div className="hero-body">
             <p className="role">Senior Frontend Developer</p>
             <p className="description">
-              Polished UX, first-impression interactions, emotion-driven design. 
-              Strong fetch architecture, smooth CRUD flows, optimistic updates, 
-              caching, and state orchestration.
+              Where pixels meet purpose, and code becomes canvas. Crafting digital experiences 
+              that breathe, respond, and remember—turning complex logic into intuitive moments 
+              that feel effortless.
             </p>
             <a href="#experiences" className="cta-link">View Experiences</a>
           </div>

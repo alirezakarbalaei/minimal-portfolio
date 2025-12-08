@@ -7,6 +7,7 @@ import Experiences from "./components/Experiences";
 import About from "./components/About";
 import Art from "./components/Art";
 import Contact from "./components/Contact";
+import DownloadResume from "./components/DownloadResume";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -50,6 +51,7 @@ const App = () => {
       <About />
       <Art />
       <Contact />
+      <DownloadResume />
     </main>
   );
 };

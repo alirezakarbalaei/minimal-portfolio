@@ -26,14 +26,14 @@ const navLinks = [
        description: "Front-End Developer building logistic solutions (TMS, back-office), implementing PWAs, push notifications, real-time data, live maps (OpenStreet/Leaflet), and contributing to robust 3-stage pipeline strategy with Git flows.",
     },
     {
-       name: "INFINIT8 (LANDROCKER – LRT TOKEN)",
+       name: "LANDROCKER – LRT TOKEN",
        period: "2022 – 2023",
        type: "Full Time",
        tech: "NEXTJS, TYPESCRIPT, ZUSTAND, META MASK",
        description: "Created a B2C blockchain game with a large team of designers, developers, and tech specialists, successfully launching the game on Steam and the token on Binance.",
     },
     {
-       name: "SAIPA CMS & SARMAD INSURANCE",
+       name: "SAIPA CMS And SARMAD INSURANCE",
        period: "2021 – 2022",
        type: "Full Time",
        tech: "NEXTJS, ANGULAR, TYPESCRIPT, RTK",
@@ -41,7 +41,7 @@ const navLinks = [
     },
     {
        name: "GOTIMATE",
-       period: "2020 – 2021",
+       period: "2020 - 2021",
        type: "Remote",
        tech: "NEXTJS, RTK",
        description: "Market research based on blockchain networks.",
@@ -103,8 +103,8 @@ const navLinks = [
    const socials = [
     {
        name: "GitHub",
-       icon: "/images/git.png",
-       url: "#",
+       icon: "/images/github.png",
+       url: "https://github.com/alirezakarbalaei",
     },
    ];
    

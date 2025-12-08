@@ -51,12 +51,11 @@ const Contact = () => {
         
         <div>
           <h3>Phone Number</h3>
-          <p>{contactInfo.phone}</p>
-        </div>
-
-        <div>
-          <h3>Website</h3>
-          <p>{contactInfo.email}</p>
+          <p>
+            <a href={`tel:${contactInfo.phone}`} className="hover:text-yellow transition-colors">
+              {contactInfo.phone}
+            </a>
+          </p>
         </div>
 
         <div>
@@ -69,8 +68,9 @@ const Contact = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={social.name}
+                className="bg-green-400 rounded-2xl"
               >
-                <img src={social.icon} alt="social icon" className="w-8 h-8" />
+                <img src={social.icon} alt="social icon" className="w-15 h-15" />
               </a>
             ))}
           </div>
