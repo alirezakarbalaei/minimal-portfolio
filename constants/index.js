@@ -56,7 +56,7 @@ const navLinks = [
     {
        name: "VIOLA",
        period: "2019 – 2020",
-       type: "Full Time -On Site",
+       type: "Full Time - On Site",
        tech: "NEXTJS, RTK",
        description: "Built frontend features for a fintech platform offering global payments and virtual cards, improving user flow and transaction experience.",
     },
