@@ -19,36 +19,36 @@ const navLinks = [
    
    const experiences = [
     {
-       name: "ADMIRAL COMPANY",
+       name: "ADM Logistics Group",
        period: "2023 - Dec 2025",
        type: "Full TimeOn Site",
        tech: "NEXTJS, TYPESCRIPT, ZUSTAND",
        description: "Front-End Developer building logistic solutions (TMS, back-office), implementing PWAs, push notifications, real-time data, live maps (OpenStreet/Leaflet), and contributing to robust 3-stage pipeline strategy with Git flows.",
     },
     {
-       name: "LANDROCKER – LRT TOKEN",
+       name: "Badbadak Haft Aseman ( Landrocker - LRT Token )",
        period: "2022 – 2023",
        type: "Full Time - On Site",
        tech: "NEXTJS, TYPESCRIPT, ZUSTAND, META MASK",
        description: "Created a B2C blockchain game with a large team of designers, developers, and tech specialists, successfully launching the game on Steam and the token on Binance.",
-    },
+    }, 
     {
-       name: "SAIPA CMS And SARMAD INSURANCE",
+       name: "Parax Co",
        period: "2021 – 2022",
        type: "Full Time - On Site",
-       tech: "NEXTJS, ANGULAR, TYPESCRIPT, RTK",
-       description: "Developed admin panels and CMS for operations teams, contributing as front-end developer on Bimeh Sarmad and Saipa projects.",
+       tech: "NEXTJS, TYPESCRIPT, RTK",
+       description: "Developed admin panels and CMSs for operations teams at Sarmad Insurance and Saipa, contributing as a front-end developer on the Bimeh Sarmad and Saipa projects.",
     },
     {
        name: "GOTIMATE",
-       period: "2020 - 2021",
-       type: "Full Time - Remote",
+       period: "Parallel work ",
+       type: "Part Time - Remote",
        tech: "NEXTJS, RTK",
        description: "Market research based on blockchain networks.",
     },
     {
        name: "LOANINGO",
-       period: "2020 – 2021",
+       period: "Parallel work",
        type: "Part Time - Remote",
        tech: "NEXTJS, RTK",
        description: "A cutting-edge crypto lending platform committed to transforming the traditional lending industry.",
@@ -106,6 +106,11 @@ const navLinks = [
        name: "GitHub",
        icon: "/images/github.png",
        url: "https://github.com/alirezakarbalaei",
+    },
+    {
+       name: "Linkdin",
+       icon: "/images/linkdin.png",
+       url: "https://www.linkedin.com/in/alireza-karbalaei-2a1975216",
     },
    ];
    
