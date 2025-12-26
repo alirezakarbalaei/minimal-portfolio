@@ -23,7 +23,7 @@ const navLinks = [
        period: "2023 - Dec 2025",
        type: "Full TimeOn Site",
        tech: "NEXTJS, TYPESCRIPT, ZUSTAND",
-       description: "Front-End Developer building logistic solutions (TMS, back-office), implementing PWAs, push notifications, real-time data, live maps (OpenStreet/Leaflet), and contributing to robust 3-stage pipeline strategy with Git flows.",
+       description: "Front-End Developer on a logistics ERP (TMS & back-office), building data-heavy dashboards and operational workflows. Implemented PWAs with push notifications, real-time updates, and live fleet maps using OpenStreetMap + Leaflet. Contributed to a robust 3-stage delivery pipeline with disciplined Git flow and release practices.",
     },
     {
        name: "Badbadak Haft Aseman ( Landrocker - LRT Token )",
