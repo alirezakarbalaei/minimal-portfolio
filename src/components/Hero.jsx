@@ -15,91 +15,71 @@ const Hero = () => {
   // Main GSAP animations - run once on mount
   useGSAP(() => {
     const heroSection = document.querySelector("#hero");
-    if (!heroSection) return;
 
-    let heroSplit = null;
     let paragraphSplits = [];
-    let roleSplit = null;
-    let descriptionSplit = null;
-    let parallaxTimeline = null;
-    let videoTimeline = null;
 
-    // Title animation
-    const titleEl = heroSection.querySelector(".title");
-    if (titleEl) {
-      heroSplit = new SplitText(titleEl, {
-        type: "chars words",
-      });
 
-      if (heroSplit.chars && heroSplit.chars.length > 0) {
-        heroSplit.chars.forEach((char) => char.classList.add("text-gradient"));
+    let heroSplit = new SplitText('.title', {
+      type: "chars words",
+    });
 
-        gsap.from(heroSplit.chars, {
-          yPercent: 100,
-          duration: 1.8,
-          ease: "expo.out",
-          stagger: 0.06,
-        });
+    gsap.from(heroSplit.chars, {
+      yPercent: 100,
+      duration: 1.8,
+      ease: "expo.out",
+      stagger: 0.06,
+    });
+
+
+
+    let roleSplit = new SplitText('.role', {
+      type: "words",
+    });
+
+
+    gsap.set(roleSplit.words, {
+      opacity: 0,
+      scale: 0.5,
+      rotationX: -90,
+    });
+
+    gsap.to(roleSplit.words, {
+      opacity: 1,
+      scale: 1,
+      rotationX: 0,
+      duration: 1.2,
+      ease: "back.out(1.7)",
+      stagger: {
+        amount: 0.8,
+        from: "start",
+      },
+      delay: .3
+    });
+
+
+    let descriptionSplit = new SplitText('.description', {
+      type: "chars",
+    });
+
+    gsap.set(descriptionSplit.chars, {
+      opacity: 0,
+      y: 150,
+      rotationY: 90,
+    });
+
+    gsap.to(descriptionSplit.chars, {
+      opacity: 1,
+      y: 0,
+      rotationY: 0,
+      duration: 1.5,
+      ease: "power3.out",
+      yoyo:true,
+      stagger: {
+        amount: 9.,
+        from: "start",
       }
-    }
-
-    // Role animation - word by word with scale and rotation
-    const roleEl = heroSection.querySelector(".role");
-    if (roleEl) {
-      roleSplit = new SplitText(roleEl, {
-        type: "words",
-      });
-
-      if (roleSplit.words && roleSplit.words.length > 0) {
-        gsap.set(roleSplit.words, {
-          opacity: 0,
-          scale: 0.5,
-          rotationX: -90,
         });
 
-        gsap.to(roleSplit.words, {
-          opacity: 1,
-          scale: 1,
-          rotationX: 0,
-          duration: 1.2,
-          ease: "back.out(1.7)",
-          stagger: {
-            amount: 0.8,
-            from: "start",
-          },
-          delay: 0.8,
-        });
-      }
-    }
-
-    // Description animation - word by word with wave effect
-    const descriptionEl = heroSection.querySelector(".description");
-    if (descriptionEl) {
-      descriptionSplit = new SplitText(descriptionEl, {
-        type: "words",
-      });
-
-      if (descriptionSplit.words && descriptionSplit.words.length > 0) {
-        gsap.set(descriptionSplit.words, {
-          opacity: 0,
-          y: 50,
-          rotationY: 90,
-        });
-
-        gsap.to(descriptionSplit.words, {
-          opacity: 1,
-          y: 0,
-          rotationY: 0,
-          duration: 1.5,
-          ease: "power3.out",
-          stagger: {
-            amount: 1.5,
-            from: "start",
-          },
-          delay: 1.5,
-        });
-      }
-    }
 
     // Subtitle animations
     const subtitleEls = heroSection.querySelectorAll(".subtitle");
@@ -123,16 +103,12 @@ const Hero = () => {
       }
     });
 
-    // Simple fade in animation for hero content
-    const heroContent = heroSection.querySelector(".hero-content");
-    if (heroContent) {
-      gsap.from(heroContent, {
+      gsap.from('.hero-content', {
         opacity: 0,
         y: 30,
         duration: 1.2,
         ease: "power2.out",
       });
-    }
 
     // Video scrubbing with scroll - plays forward/backward based on scroll direction
     if (videoRef.current) {
@@ -162,7 +138,7 @@ const Hero = () => {
               // Map scroll progress (0-1) to video time (0 to duration)
               const progress = Math.max(0, Math.min(1, self.progress));
               const targetTime = progress * videoRef.current.duration;
-              
+
               // Only update if change is significant to avoid jitter
               if (Math.abs(videoRef.current.currentTime - targetTime) > 0.1) {
                 videoRef.current.currentTime = targetTime;
@@ -173,15 +149,13 @@ const Hero = () => {
           id: "video-scrub",
         });
 
-        // Store reference for cleanup
-        videoTimeline = { scrollTrigger };
 
         // Refresh on window resize to recalculate scroll height
         const handleResize = () => {
           scrollTrigger.refresh();
         };
         window.addEventListener("resize", handleResize);
-        
+
         resizeCleanup = () => {
           window.removeEventListener("resize", handleResize);
         };
@@ -207,20 +181,6 @@ const Hero = () => {
       };
     }
 
-    // Cleanup function
-    return () => {
-      // Kill ScrollTriggers
-      if (parallaxTimeline) parallaxTimeline.scrollTrigger?.kill();
-      if (videoTimeline?.scrollTrigger) {
-        videoTimeline.scrollTrigger.kill();
-      }
-      
-      // Revert SplitText
-      if (heroSplit) heroSplit.revert();
-      if (roleSplit) roleSplit.revert();
-      if (descriptionSplit) descriptionSplit.revert();
-      paragraphSplits.forEach(split => split.revert());
-    };
   }, [isMobile]);
 
 
@@ -245,8 +205,8 @@ const Hero = () => {
           <div className="hero-body">
             <p className="role">Senior Frontend Developer</p>
             <p className="description">
-              Where pixels meet purpose, and code becomes canvas. Crafting digital experiences 
-              that breathe, respond, and remember—turning complex logic into intuitive moments 
+              Where pixels meet purpose, and code becomes canvas. Crafting digital experiences
+              that breathe, respond, and remember—turning complex logic into intuitive moments
               that feel effortless.
             </p>
             <a href="#experiences" className="cta-link">View Experiences</a>
