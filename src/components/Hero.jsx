@@ -8,6 +8,7 @@ import WelcomeModal from "./WelcomeModal";
 
 const Hero = () => {
   const videoRef = useRef();
+  const heroDescRef = useRef(null)
   const { showModal, handleCloseModal } = useWelcomeStore();
 
   const isMobile = useMediaQuery({ maxWidth: 767 });
@@ -43,7 +44,7 @@ const Hero = () => {
     });
 
 
-    let descriptionSplit = new SplitText('.description', {
+    let descriptionSplit = new SplitText(heroDescRef.current, {
       type: "chars words",
     });
 
@@ -150,7 +151,7 @@ const Hero = () => {
           <h1 className="title">Alireza Karbalaei</h1>
           <div className="hero-body">
             <p className="role">Senior Frontend Developer</p>
-            <p className="description">
+            <p ref={heroDescRef} className="description">
               Where pixels meet purpose, and code becomes canvas. Crafting digital experiences
               that breathe, respond, and remember—turning complex logic into intuitive moments
               that feel effortless.
