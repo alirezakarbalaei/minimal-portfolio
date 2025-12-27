@@ -81,7 +81,6 @@ const Art = () => {
       </div>
 
       <div className="masked-container">
-        <h2>Preferred Core Libraries</h2>
         <h3>Modern Tools & Frameworks</h3>
         <p>
           Building with the latest technologies and best practices for scalable, maintainable applications

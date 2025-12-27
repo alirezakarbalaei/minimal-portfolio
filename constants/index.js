@@ -19,14 +19,14 @@ const navLinks = [
 
 const experiences = [
    {
-      name: "ADM Logistics Group (Balam Logistics)",
+      name: "ADM Logistics Group | Balam Logistics",
       period: "2023 - Dec 2025",
       type: "Full Time | On Site",
       tech: "NEXTJS, TYPESCRIPT, ZUSTAND",
       description: "Built data-heavy dashboards and operational workflows for logistics ERP. Reduced pressure on business manual workflows by 63% through optimized dashboards and automated processes. Implemented PWAs with real-time updates, push notifications, and live fleet maps (OpenStreetMap + Leaflet). Streamlined delivery pipeline with Git flow, CI/CD, and release management.",
    },
    {
-      name: "Badbadak Haft Aseman (Landrocker - LRT Token)",
+      name: "Badbadak Haft Aseman | Landrocker - LRT Token",
       period: "2022 – 2023",
       type: "Full Time | On Site",
       tech: "NEXTJS, TYPESCRIPT, ZUSTAND, META MASK",
