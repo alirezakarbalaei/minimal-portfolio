@@ -50,8 +50,9 @@ const Hero = () => {
 
       gsap.from(descriptionSplit.chars, {
       yPercent: 100,
-      duration: .8,
-      ease: "back.out(8.7)",
+      duration: .9,
+      opacity:0,
+      ease: "back.out(80.7)",
       stagger: 0.06,
     });
 
