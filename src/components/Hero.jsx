@@ -14,10 +14,6 @@ const Hero = () => {
 
   // Main GSAP animations - run once on mount
   useGSAP(() => {
-    const heroSection = document.querySelector("#hero");
-
-    let paragraphSplits = [];
-
 
     let heroSplit = new SplitText('.title', {
       type: "chars words",
@@ -26,89 +22,38 @@ const Hero = () => {
     gsap.from(heroSplit.chars, {
       yPercent: 100,
       duration: 1.8,
-      ease: "expo.out",
+      ease: "back.out(3.7)",
       stagger: 0.06,
     });
 
 
 
     let roleSplit = new SplitText('.role', {
-      type: "words",
+      type: "chars",
     });
 
-
-    gsap.set(roleSplit.words, {
+    gsap.from(roleSplit.chars, {
+      yPercent: 100,
+      duration: 1.8,
       opacity: 0,
-      scale: 0.5,
-      rotationX: -90,
-    });
-
-    gsap.to(roleSplit.words, {
-      opacity: 1,
-      scale: 1,
-      rotationX: 0,
-      duration: 1.2,
       ease: "back.out(1.7)",
-      stagger: {
-        amount: 0.8,
-        from: "start",
-      },
+      yoyo: true,
+      stagger: 0.08,
       delay: .3
     });
 
 
     let descriptionSplit = new SplitText('.description', {
-      type: "chars",
+      type: "chars words",
     });
 
-    gsap.set(descriptionSplit.chars, {
-      opacity: 0,
-      y: 150,
-      rotationY: 90,
+
+      gsap.from(descriptionSplit.chars, {
+      yPercent: 100,
+      duration: .8,
+      ease: "back.out(8.7)",
+      stagger: 0.06,
     });
-
-    gsap.to(descriptionSplit.chars, {
-      opacity: 1,
-      y: 0,
-      rotationY: 0,
-      duration: 1.5,
-      ease: "power3.out",
-      yoyo:true,
-      stagger: {
-        amount: 9.,
-        from: "start",
-      }
-        });
-
-
-    // Subtitle animations
-    const subtitleEls = heroSection.querySelectorAll(".subtitle");
-    subtitleEls.forEach((subtitleEl) => {
-      if (subtitleEl) {
-        const paragraphSplit = new SplitText(subtitleEl, {
-          type: "lines",
-        });
-        paragraphSplits.push(paragraphSplit);
-
-        if (paragraphSplit.lines && paragraphSplit.lines.length > 0) {
-          gsap.from(paragraphSplit.lines, {
-            opacity: 0,
-            yPercent: 100,
-            duration: 1.8,
-            ease: "expo.out",
-            stagger: 0.06,
-            delay: subtitleEl.closest('.view-experiences') ? 1 : 0.5,
-          });
-        }
-      }
-    });
-
-      gsap.from('.hero-content', {
-        opacity: 0,
-        y: 30,
-        duration: 1.2,
-        ease: "power2.out",
-      });
 
     // Video scrubbing with scroll - plays forward/backward based on scroll direction
     if (videoRef.current) {

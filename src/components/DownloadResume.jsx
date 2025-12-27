@@ -34,8 +34,8 @@ const DownloadResume = () => {
 
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/docs/alireza-karbalaei-resume.pdf";
-    link.download = "alireza-karbalaei-resume.pdf";
+    link.href = "/docs/Alireza-Karbalaei-Resume.pdf";
+    link.download = "Alireza-Karbalaei-Resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

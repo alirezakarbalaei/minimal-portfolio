@@ -1,6 +1,5 @@
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import React from "react";
 import { profile } from "../../constants";
 
 const About = () => {
