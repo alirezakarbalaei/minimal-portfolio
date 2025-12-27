@@ -1,22 +1,17 @@
 import React from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useFileDownload } from "../hooks/useFileDownload";
 
 const DownloadResume = () => {
   const buttonRef = React.useRef(null);
+  const { downloadFile } = useFileDownload();
 
   useGSAP(() => {
     const button = buttonRef.current;
     if (!button) return;
 
-    // Set initial state
-    gsap.set(button, {
-      opacity: 0,
-      x: -30,
-      scale: 0.9,
-    });
-    
-    // Smooth fade in animation on mount
+    gsap.set(button, { opacity: 0, x: -30, scale: 0.9 });
     const animation = gsap.to(button, {
       opacity: 1,
       x: 0,
@@ -26,19 +21,11 @@ const DownloadResume = () => {
       delay: 0.8,
     });
 
-    // Cleanup
-    return () => {
-      animation.kill();
-    };
+    return () => animation.kill();
   });
 
   const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/docs/Alireza-Karbalaei-Resume.pdf";
-    link.download = "Alireza-Karbalaei-Resume.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadFile("/docs/alireza-karbalaei-resume.pdf", "alireza-karbalaei-resume.pdf");
   };
 
   return (
@@ -86,4 +73,3 @@ const DownloadResume = () => {
 };
 
 export default DownloadResume;
-
